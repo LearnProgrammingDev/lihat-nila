@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalkulator Nilai Ujian</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 15px;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 420px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        overflow: hidden;
+      }
+
+      .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 30px 25px;
+        text-align: center;
+        color: white;
+      }
+
+      .header h1 {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .header p {
+        font-size: 14px;
+        opacity: 0.9;
+      }
+
+      .content {
+        padding: 25px;
+      }
+
+      .info-section {
+        background: linear-gradient(135deg, #f8f9ff 0%, #f1f3ff 100%);
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 25px;
+        border: 1px solid #e5e8ff;
+      }
+
+      .info-section h3 {
+        color: #333;
+        margin-bottom: 15px;
+        font-size: 16px;
+        font-weight: 600;
+        text-align: center;
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 15px;
+      }
+
+      .info-item {
+        background: white;
+        padding: 15px 12px;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+        border: 1px solid rgba(102, 126, 234, 0.1);
+      }
+
+      .category {
+        font-weight: 700;
+        font-size: 16px;
+        color: #667eea;
+        margin-bottom: 5px;
+      }
+
+      .info-item .details {
+        font-size: 12px;
+        color: #666;
+        line-height: 1.4;
+      }
+
+      .total-info {
+        background: white;
+        padding: 15px;
+        border-radius: 12px;
+        text-align: center;
+        font-weight: 700;
+        color: #28a745;
+        box-shadow: 0 4px 12px rgba(40, 167, 69, 0.1);
+        border: 1px solid rgba(40, 167, 69, 0.2);
+      }
+
+      .input-section {
+        margin-bottom: 25px;
+      }
+
+      .input-section h3 {
+        color: #333;
+        margin-bottom: 20px;
+        font-size: 16px;
+        font-weight: 600;
+        text-align: center;
+      }
+
+      .input-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 25px;
+      }
+
+      .input-group {
+        background: #f8f9fa;
+        padding: 20px 15px;
+        border-radius: 15px;
+        text-align: center;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+      }
+
+      .input-group:focus-within {
+        border-color: #667eea;
+        background: #f8f9ff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+      }
+
+      .input-group label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 600;
+        color: #333;
+        font-size: 14px;
+      }
+
+      .input-group input {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        text-align: center;
+        font-size: 18px;
+        font-weight: 600;
+        background: white;
+        transition: all 0.3s ease;
+        -webkit-appearance: none;
+        -moz-appearance: textfield;
+        appearance: none;
+      }
+
+      .input-group input::-webkit-outer-spin-button,
+      .input-group input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        appearance: none;
+        margin: 0;
+      }
+
+      .input-group input:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      }
+
+      .input-group small {
+        color: #666;
+        font-size: 12px;
+        margin-top: 5px;
+        display: block;
+      }
+
+      .calculate-btn {
+        width: 100%;
+        padding: 18px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 15px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .calculate-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+      }
+
+      .calculate-btn:active {
+        transform: translateY(0);
+      }
+
+      .calculate-btn::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        transition: all 0.6s ease;
+        transform: translate(-50%, -50%);
+      }
+
+      .calculate-btn:active::before {
+        width: 300px;
+        height: 300px;
+      }
+
+      .error {
+        color: #dc3545;
+        background: #f8d7da;
+        border: 1px solid #f5c6cb;
+        border-radius: 12px;
+        padding: 15px;
+        margin-top: 15px;
+        font-size: 14px;
+        text-align: center;
+        animation: shake 0.5s ease-in-out;
+      }
+
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-5px);
+        }
+        75% {
+          transform: translateX(5px);
+        }
+      }
+
+      .result-section {
+        background: linear-gradient(135deg, #f8fff8 0%, #f0fff0 100%);
+        border-radius: 20px;
+        padding: 25px;
+        text-align: center;
+        border: 2px solid #28a745;
+        margin-top: 25px;
+        animation: slideUp 0.5s ease-out;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .result-section h3 {
+        color: #28a745;
+        margin-bottom: 20px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .final-score {
+        font-size: 48px;
+        font-weight: 800;
+        color: #28a745;
+        margin-bottom: 8px;
+        text-shadow: 0 2px 4px rgba(40, 167, 69, 0.2);
+      }
+
+      .score-subtitle {
+        font-size: 16px;
+        color: #666;
+        margin-bottom: 25px;
+      }
+
+      .score-breakdown {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .score-item {
+        background: white;
+        padding: 15px 12px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e9ecef;
+        transition: transform 0.2s ease;
+      }
+
+      .score-item:hover {
+        transform: translateY(-2px);
+      }
+
+      .score-category {
+        font-weight: 700;
+        color: #667eea;
+        margin-bottom: 5px;
+        font-size: 14px;
+      }
+
+      .score-detail {
+        color: #666;
+        font-size: 12px;
+        margin-bottom: 5px;
+      }
+
+      .score-points {
+        font-weight: 700;
+        color: #28a745;
+        font-size: 16px;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      /* Loading animation */
+      .loading {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: #fff;
+        animation: spin 1s ease-in-out infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 480px) {
+        body {
+          padding: 10px;
+        }
+
+        .container {
+          max-width: 100%;
+        }
+
+        .header {
+          padding: 25px 20px;
+        }
+
+        .header h1 {
+          font-size: 22px;
+        }
+
+        .content {
+          padding: 20px;
+        }
+
+        .final-score {
+          font-size: 42px;
+        }
+
+        .input-grid {
+          gap: 12px;
+        }
+
+        .score-breakdown {
+          gap: 10px;
+        }
+      }
+
+      @media (max-width: 360px) {
+        .header h1 {
+          font-size: 20px;
+        }
+
+        .final-score {
+          font-size: 36px;
+        }
+
+        .input-group {
+          padding: 15px 10px;
+        }
+      }
+
+      /* Dark mode support */
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+        }
+      }
+
+      /* Better touch targets for mobile */
+      @media (hover: none) and (pointer: coarse) {
+        .calculate-btn {
+          padding: 20px;
+          font-size: 18px;
+        }
+
+        .input-group input {
+          padding: 18px;
+          font-size: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <div class="header">
+        <h1>🎯 Kalkulator Nilai Ujian</h1>
+        <p>Hitung nilai ujian Anda dengan mudah</p>
+      </div>
+
+      <div class="content">
+        <!-- Info Section -->
+        <div class="info-section">
+          <h3>📋 Informasi Soal & Poin</h3>
+          <div class="info-grid">
+            <div class="info-item">
+              <div class="category">A</div>
+              <div class="details">10 soal<br />4 poin/soal</div>
+            </div>
+            <div class="info-item">
+              <div class="category">B</div>
+              <div class="details">5 soal<br />5 poin/soal</div>
+            </div>
+            <div class="info-item">
+              <div class="category">C</div>
+              <div class="details">5 soal<br />5 poin/soal</div>
+            </div>
+            <div class="info-item">
+              <div class="category">D</div>
+              <div class="details">2 soal<br />5 poin/soal</div>
+            </div>
+          </div>
+          <div class="total-info">Total Maksimal: 100 Poin</div>
+        </div>
+
+        <!-- Input Section -->
+        <div class="input-section">
+          <h3>✏️ Masukkan Jawaban Benar</h3>
+          <div class="input-grid">
+            <div class="input-group">
+              <label for="correctA">Kategori A</label>
+              <input
+                type="number"
+                id="correctA"
+                min="0"
+                max="10"
+                value="0"
+                inputmode="numeric"
+              />
+              <small>Max: 10 soal</small>
+            </div>
+            <div class="input-group">
+              <label for="correctB">Kategori B</label>
+              <input
+                type="number"
+                id="correctB"
+                min="0"
+                max="5"
+                value="0"
+                inputmode="numeric"
+              />
+              <small>Max: 5 soal</small>
+            </div>
+            <div class="input-group">
+              <label for="correctC">Kategori C</label>
+              <input
+                type="number"
+                id="correctC"
+                min="0"
+                max="5"
+                value="0"
+                inputmode="numeric"
+              />
+              <small>Max: 5 soal</small>
+            </div>
+            <div class="input-group">
+              <label for="correctD">Kategori D</label>
+              <input
+                type="number"
+                id="correctD"
+                min="0"
+                max="2"
+                value="0"
+                inputmode="numeric"
+              />
+              <small>Max: 2 soal</small>
+            </div>
+          </div>
+          <button
+            class="calculate-btn"
+            id="calculateBtn"
+            onclick="calculateScore()"
+          >
+            <span id="btnText">🧮 Hitung Nilai</span>
+          </button>
+          <div id="errorMessage" class="error hidden"></div>
+        </div>
+
+        <!-- Result Section -->
+        <div id="resultSection" class="result-section hidden">
+          <h3>🏆 Hasil Perhitungan Nilai</h3>
+          <div class="final-score" id="finalScore">0</div>
+          <div class="score-subtitle">dari 100 poin</div>
+
+          <div class="score-breakdown" id="scoreBreakdown">
+            <!-- Breakdown will be inserted here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Konfigurasi soal
+      const config = {
+        A: { total: 10, points: 4 },
+        B: { total: 5, points: 5 },
+        C: { total: 5, points: 5 },
+        D: { total: 2, points: 5 },
+      };
+
+      function calculateScore() {
+        // Show loading state
+        const btn = document.getElementById("calculateBtn");
+        const btnText = document.getElementById("btnText");
+        btn.disabled = true;
+        btnText.innerHTML = '<span class="loading"></span> Menghitung...';
+
+        setTimeout(() => {
+          // Ambil input values
+          const correctA =
+            parseInt(document.getElementById("correctA").value) || 0;
+          const correctB =
+            parseInt(document.getElementById("correctB").value) || 0;
+          const correctC =
+            parseInt(document.getElementById("correctC").value) || 0;
+          const correctD =
+            parseInt(document.getElementById("correctD").value) || 0;
+
+          // Validasi input
+          const errorDiv = document.getElementById("errorMessage");
+          errorDiv.classList.add("hidden");
+
+          if (
+            correctA > config.A.total ||
+            correctB > config.B.total ||
+            correctC > config.C.total ||
+            correctD > config.D.total
+          ) {
+            showError("❌ Jumlah jawaban benar melebihi total soal!");
+            resetButton();
+            return;
+          }
+
+          if (correctA < 0 || correctB < 0 || correctC < 0 || correctD < 0) {
+            showError("❌ Jumlah jawaban tidak boleh negatif!");
+            resetButton();
+            return;
+          }
+
+          // Hitung skor per kategori
+          const scoreA = correctA * config.A.points;
+          const scoreB = correctB * config.B.points;
+          const scoreC = correctC * config.C.points;
+          const scoreD = correctD * config.D.points;
+
+          // Total skor
+          const totalScore = scoreA + scoreB + scoreC + scoreD;
+
+          // Tampilkan hasil dengan animasi
+          showResult(totalScore, {
+            A: { correct: correctA, score: scoreA },
+            B: { correct: correctB, score: scoreB },
+            C: { correct: correctC, score: scoreC },
+            D: { correct: correctD, score: scoreD },
+          });
+
+          resetButton();
+
+          // Hapus fokus dari tombol
+          btn.blur();
+
+          // Scroll ke hasil
+          setTimeout(() => {
+            document.getElementById("resultSection").scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          }, 100);
+        }, 800); // Delay untuk efek loading
+      }
+
+      function showError(message) {
+        const errorDiv = document.getElementById("errorMessage");
+        errorDiv.textContent = message;
+        errorDiv.classList.remove("hidden");
+      }
+
+      function showResult(totalScore, scores) {
+        // Animate score counting
+        const finalScoreEl = document.getElementById("finalScore");
+        animateScore(finalScoreEl, totalScore);
+
+        // Buat breakdown
+        const breakdown = document.getElementById("scoreBreakdown");
+        breakdown.innerHTML = `
+                <div class="score-item">
+                    <div class="score-category">Kategori A</div>
+                    <div class="score-detail">${scores.A.correct}/${config.A.total} benar</div>
+                    <div class="score-points">${scores.A.score} poin</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-category">Kategori B</div>
+                    <div class="score-detail">${scores.B.correct}/${config.B.total} benar</div>
+                    <div class="score-points">${scores.B.score} poin</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-category">Kategori C</div>
+                    <div class="score-detail">${scores.C.correct}/${config.C.total} benar</div>
+                    <div class="score-points">${scores.C.score} poin</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-category">Kategori D</div>
+                    <div class="score-detail">${scores.D.correct}/${config.D.total} benar</div>
+                    <div class="score-points">${scores.D.score} poin</div>
+                </div>
+            `;
+
+        document.getElementById("resultSection").classList.remove("hidden");
+      }
+
+      function animateScore(element, finalScore) {
+        let currentScore = 0;
+        const increment = Math.ceil(finalScore / 50);
+        const timer = setInterval(() => {
+          currentScore += increment;
+          if (currentScore >= finalScore) {
+            currentScore = finalScore;
+            clearInterval(timer);
+          }
+          element.textContent = currentScore;
+        }, 20);
+      }
+
+      function resetButton() {
+        const btn = document.getElementById("calculateBtn");
+        const btnText = document.getElementById("btnText");
+        btn.disabled = false;
+        btnText.textContent = "🧮 Hitung Nilai";
+      }
+
+      // Auto-calculate dan reset saat input berubah
+      document.querySelectorAll('input[type="number"]').forEach((input) => {
+        input.addEventListener("input", function () {
+          // Hapus hasil sebelumnya
+          document.getElementById("resultSection").classList.add("hidden");
+          document.getElementById("errorMessage").classList.add("hidden");
+
+          // Validasi real-time
+          const max = parseInt(this.getAttribute("max"));
+          if (parseInt(this.value) > max) {
+            this.value = max;
+          }
+          if (parseInt(this.value) < 0) {
+            this.value = 0;
+          }
+        });
+
+        // Prevent scroll on number input
+        input.addEventListener("wheel", function (e) {
+          e.preventDefault();
+        });
+      });
+
+      // Allow Enter key to calculate
+      document.addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          calculateScore();
+        }
+      });
+
+      // Prevent zoom on input focus (iOS Safari)
+      document.addEventListener("touchstart", function () {
+        const viewport = document.querySelector("meta[name=viewport]");
+        viewport.setAttribute(
+          "content",
+          "width=device-width, initial-scale=1, maximum-scale=1"
+        );
+      });
+    </script>
+  </body>
+</html>
